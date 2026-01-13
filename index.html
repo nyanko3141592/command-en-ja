@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommandEnJa - Commandキーで英数/かな切り替え</title>
+    <meta name="description" content="左右のCommandキー単体押しで英数/かなを切り替える超軽量macOSアプリ">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #007AFF;
+            --bg: #000;
+            --text: #fff;
+            --gray: #86868b;
+            --card-bg: #1c1c1e;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero-icon {
+            font-size: 80px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: clamp(20px, 4vw, 28px);
+            color: var(--gray);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0066d6;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid #333;
+        }
+
+        .btn-secondary:hover {
+            background: #2c2c2e;
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 100px 20px;
+            background: linear-gradient(180deg, transparent, #0a0a0a);
+        }
+
+        .keys-demo {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin-top: 60px;
+        }
+
+        .key-item {
+            text-align: center;
+        }
+
+        .key {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .key-label {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .key-action {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .arrow {
+            font-size: 40px;
+            color: var(--gray);
+            align-self: center;
+        }
+
+        /* Install */
+        .install {
+            padding: 100px 20px;
+        }
+
+        .install-steps {
+            max-width: 700px;
+            margin: 60px auto 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .step-num {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .step-content p {
+            color: var(--gray);
+        }
+
+        .code-block {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-top: 12px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--gray);
+            border-top: 1px solid #222;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-icon">⌘</div>
+        <h1>CommandEnJa</h1>
+        <p class="tagline">左右のCommandキー単体押しで<br>英数/かなを瞬時に切り替え</p>
+        <div class="cta-buttons">
+            <a href="https://github.com/nyanko3141592/command-en-ja/releases" class="btn btn-primary">
+                ダウンロード
+            </a>
+            <a href="https://github.com/nyanko3141592/command-en-ja" class="btn btn-secondary">
+                GitHub
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>超軽量</h3>
+                    <p>わずか350KB。Rust製で最小限のメモリ使用量</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>高速</h3>
+                    <p>ネイティブバイナリで遅延ゼロの切り替え</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>シンプル</h3>
+                    <p>設定不要。インストールしたらすぐ使える</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">使い方</h2>
+            <div class="keys-demo">
+                <div class="key-item">
+                    <div class="key">⌘</div>
+                    <div class="key-label">左 Command</div>
+                    <div class="key-action">→ 英数</div>
+                </div>
+                <div class="key-item">
+                    <div class="key">⌘</div>
+                    <div class="key-label">右 Command</div>
+                    <div class="key-action">→ かな</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="install">
+        <div class="container">
+            <h2 class="section-title">インストール</h2>
+            <div class="install-steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <h3>ビルド</h3>
+                        <p>Rustがインストールされている環境で実行</p>
+                        <div class="code-block">
+git clone https://github.com/nyanko3141592/command-en-ja.git<br>
+cd command-en-ja<br>
+cargo build --release
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <h3>配置</h3>
+                        <p>バイナリをPATHの通った場所にコピー</p>
+                        <div class="code-block">
+mkdir -p ~/bin<br>
+cp target/release/command-en-ja ~/bin/
+                        </div>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <h3>権限を許可</h3>
+                        <p>システム設定 → プライバシーとセキュリティ → アクセシビリティ<br>で command-en-ja を追加</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <h3>実行</h3>
+                        <div class="code-block">
+~/bin/command-en-ja
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">350KB</div>
+                    <div class="stat-label">バイナリサイズ</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">0ms</div>
+                    <div class="stat-label">切り替え遅延</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Rust</div>
+                    <div class="stat-label">開発言語</div>
+                </div>
+            </div>
+            <p>
+                <a href="https://ei-kana.appspot.com/">⌘英かな</a> にインスパイアされたRust実装<br>
+                MIT License | <a href="https://github.com/nyanko3141592/command-en-ja">GitHub</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
